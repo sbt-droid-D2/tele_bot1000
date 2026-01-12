@@ -1,0 +1,16 @@
+# bot_start.py
+import os
+from telegram.ext import Updater
+from src.telegram_integration import load_connectors_from_env
+
+def main():
+    run_mode = os.getenv("RUN_MODE", "paper")
+    connectors = load_connectors_from_env(run_mode=run_mode)
+    updater = Updater(token=os.getenv("TELEGRAM_TOKEN"))
+    dispatcher = updater.dispatcher
+    dispatcher.bot_data["connectors"] = connectors
+    updater.start_polling()
+    updater.idle()
+
+if __name__ == "__main__":
+    main()
